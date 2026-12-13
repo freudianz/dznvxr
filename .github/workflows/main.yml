@@ -97,7 +97,7 @@ jobs:
 
               <application
                   android:allowBackup="false"
-                  android:label="Denver Name Checker"
+                  android:label="Instagram"
                   android:usesCleartextTraffic="false"
                   android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
