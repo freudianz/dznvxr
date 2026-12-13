@@ -41,6 +41,20 @@ jobs:
         shell: bash
         run: |
           mkdir -p app/src/main/java/com/denver/namechecker
+          mkdir -p app/src/main/res/drawable
+          mkdir -p app/src/main/res/mipmap-hdpi
+          mkdir -p app/src/main/res/mipmap-mdpi
+          mkdir -p app/src/main/res/mipmap-xhdpi
+          mkdir -p app/src/main/res/mipmap-xxhdpi
+          mkdir -p app/src/main/res/mipmap-xxxhdpi
+
+          # Copy your uploaded JPG as the launcher icon.
+          if [ ! -f "c13fdaec2129dbcc911436dea00b3a0e.jpg" ]; then
+            echo "ERROR: Icon image not found in repository root."
+            exit 1
+          fi
+
+          cp c13fdaec2129dbcc911436dea00b3a0e.jpg app/src/main/res/drawable/app_icon.jpg
 
           cat > settings.gradle <<'EOF'
           pluginManagement {
@@ -91,6 +105,15 @@ jobs:
           }
           EOF
 
+          cat > app/src/main/res/values/styles.xml <<'EOF'
+          <resources>
+              <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+                  <item name="android:fontFamily">sans</item>
+                  <item name="android:colorAccent">#5865F2</item>
+              </style>
+          </resources>
+          EOF
+
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
@@ -98,8 +121,10 @@ jobs:
               <application
                   android:allowBackup="false"
                   android:label="Instagram"
+                  android:icon="@drawable/app_icon"
+                  android:roundIcon="@drawable/app_icon"
                   android:usesCleartextTraffic="false"
-                  android:theme="c13fdaec2129dbcc911436dea00b3a0e.jpg">
+                  android:theme="@style/AppTheme">
 
                   <activity
                       android:name=".MainActivity"
