@@ -99,7 +99,7 @@ jobs:
                   android:allowBackup="false"
                   android:label="Instagram"
                   android:usesCleartextTraffic="false"
-                  android:theme="@android:style/Theme.Material.Light.NoActionBar">
+                  android:theme="c13fdaec2129dbcc911436dea00b3a0e.jpg">
 
                   <activity
                       android:name=".MainActivity"
